@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    .container {
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        animation: fadeIn 2s;
+    }
+
+    h2 {
+        font-weight: normal;
+        margin-bottom: 30px;
+        animation: fadeIn 3s;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 25px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: popUp 2s;
+    }
+
+    iframe {
+        width: 100%;
+        height: 90px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+    }
+
+    button {
+        margin: 15px;
+        padding: 12px 25px;
+        font-size: 1em;
+        border: none;
+        border-radius: 30px;
+        background: #ff5e78;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #ff2f55;
+        transform: scale(1.05);
+    }
+
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes popUp {
+        from { transform: scale(0.8); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Happy New Year 2025 🎉</h1>
+    <h2>ถึงแฟนเค้า💕</h2>
+
+    <div class="card">
+
+        <!-- 🎵 เพลงฝัง YouTube -->
+        <iframe
+          id="ytPlayer"
+          src="https://www.youtube.com/embed/vMUeFBHwzSI?enablejsapi=1&controls=1"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+        </iframe>
+
+        <p>
+            ขอบคุณที่อยู่ด้วยกันมาตลอดปีที่ผ่านมา 
+            ขอให้ปีใหม่นี้เทอมีฟามสุขอยู่ด้วยกันไปนานๆ
+            และเราจาจุ้บกันไปนานๆเรยนะเค้ารอไปคอนกับเทอเค้ามีความ
+          สุขมากๆเวลาอยู่กับเทอเราผ่านอะไรมาด้วยกันเย้อม๊ากขอให้ปีหน้าเรารักกัน
+           เค้าดีใจนะที่เจอเทอขอบคุณที่ยังอยู่กับเค้ามาตลอดเลยถึงเค้าทำอะไรพลาด             ให้เทอเสียใจเยอะมากๆเค้าจะปรับตัวเองเค้าดีใจมากจริงๆมีเทอเป็นแฟน
+          ขอบคุณนะเทอที่ทำเพื่อเค้าขนาดนี้เค้าจะพาไปกินของอาหร่อยๆบ่อยๆ
+          จะซื้อข้าวให้บ่อยๆซื้อชาให้เทอจะดูแลเทออย่างดีเลยขอให้เทอปลอดภัยกับ               ทุกสิ่งที่อันตราย ร่างกายแข็งแรงนะอ้วนเค้ารักเทอนะรักมากกกกกกก               กกๆๆเราอยู่ด้วยกันมานานมากๆถึงจะมะได้อยู่เคาท์ดาวน์แต่เค้าทำไว้ให้             นะคิดถึงเทอทุกวินาทีเลยเค้าขาดเทอไม่ได้จริงๆมีความสุขมากๆนะอ้วน                               i love peemai🤍
+        </p>
+
+        <button onclick="playMusic()">🎵 เปิดเพลง</button>
+        <button onclick="pauseMusic()">⏸ ปิดเพลง</button>
+        <button onclick="showLove()">💌 กดตรงนี้</button>
+    </div>
+</div>
+
+<script>
+let player;
+
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('ytPlayer');
+}
+
+function playMusic() {
+    if (player && player.playVideo) {
+        player.playVideo();
+    }
+}
+
+function pauseMusic() {
+    if (player && player.pauseVideo) {
+        player.pauseVideo();
+    }
+}
+
+function showLove() {
+    alert("รักเธอมากที่สุดในจักรวาลเลย❤️ สุขสันต์วันปีใหม่นะคับ!");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+</body>
+</html>
